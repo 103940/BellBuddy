@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1822">
+<title>BellBuddy</title>
+<style>
+:root{--bg:#091720;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#9bb3bb;--text:#effafa;--mint:#4ce0c0;--blue:#52aeea;--danger:#ff8585;--shadow:0 24px 70px rgba(0,0,0,.28)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(39,179,157,.2),transparent 36%),radial-gradient(ellipse at 90% 15%,rgba(57,139,218,.18),transparent 34%),linear-gradient(145deg,#08151e,#102532 55%,#0a1b26);background-attachment:fixed}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}.hidden{display:none!important}.wrap{width:min(1120px,calc(100% - 32px));margin:auto;padding:28px 0 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:1.25rem;letter-spacing:-.04em}.logo{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--mint),var(--blue));color:#06212a;box-shadow:0 8px 28px #38d7bb44;font-size:21px}.pill{border:1px solid var(--line);background:#ffffff0a;border-radius:999px;padding:8px 12px;color:#c5d9dc;font-size:.78rem}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:24px;box-shadow:var(--shadow)}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.055em;margin-bottom:9px}h2{font-size:1.25rem;letter-spacing:-.03em;margin-bottom:7px}.sub{color:var(--muted);line-height:1.55}.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--mint);font-weight:800}
+.btn{padding:12px 17px;border-radius:14px;font-weight:750;background:linear-gradient(110deg,#37d3b0,#4baee7);color:#06242a;box-shadow:0 8px 25px #32cbb333;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text);box-shadow:none}.btn.danger{background:#ff77771a;border:1px solid #ff777744;color:#ffaaaa;box-shadow:none}.btn.small{padding:8px 11px;font-size:.82rem;border-radius:11px}
+input,select{width:100%;border:1px solid var(--line);background:rgba(3,16,23,.48);color:var(--text);padding:12px 13px;border-radius:13px;outline:none;transition:border .2s,box-shadow .2s}input:focus,select:focus{border-color:#4bd9bd;box-shadow:0 0 0 3px #4bd9bd1c}select option{background:#102630;color:white}label{display:block;font-size:.83rem;color:#c3d5d8;margin:0 0 7px}.field{margin-bottom:17px}
+.setup{max-width:780px;margin:4vh auto 0;padding:clamp(22px,5vw,42px)}.setuphead{text-align:center;margin-bottom:30px}.setuphead .logo{margin:0 auto 16px;width:58px;height:58px;font-size:27px}.setupgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.setupgrid .full{grid-column:1/-1}.privacy{font-size:.62rem;color:#7e9a9f;margin-top:5px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 12px}.period-editor{display:grid;grid-template-columns:minmax(100px,1.2fr) 1fr 1fr 38px;gap:9px;align-items:center;margin-bottom:9px}.period-editor input{min-width:0;padding:10px;font-size:.88rem}.iconbtn{height:38px;width:38px;border-radius:12px;background:#ffffff0b;border:1px solid var(--line);color:#ffaaaa}
+.note{font-size:.8rem;color:var(--muted);line-height:1.5}.dashhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:8px 0 22px}.dashhead h1{font-size:clamp(1.8rem,4vw,2.55rem)}.hero{padding:clamp(22px,4vw,34px);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#43d9bb13;right:-100px;top:-170px;filter:blur(3px);pointer-events:none}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.countdown{display:flex;align-items:baseline;gap:8px;margin:16px 0 2px;flex-wrap:wrap}.countdown .digits{font-size:clamp(3.1rem,10vw,6.2rem);font-weight:800;letter-spacing:-.075em;line-height:1.08;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#f4ffff,#8cebd9 55%,#7bc6f3);background-clip:text;-webkit-background-clip:text;color:transparent}.unit{font-size:.8rem;color:#9bb9bd;text-transform:uppercase;letter-spacing:.1em}.ms{font-size:.62rem;color:#77959b;align-self:flex-end;margin-bottom:13px}.nextline{color:#c3d9db;font-size:.95rem}.progress{height:9px;border-radius:999px;background:#ffffff12;overflow:hidden;margin:22px 0 10px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:inherit;box-shadow:0 0 18px #4ce0c077;transition:width .35s}.progressmeta{display:flex;justify-content:space-between;color:#8faab0;font-size:.75rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:15px 0}.stat{padding:17px 19px}.stat .value{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin-top:7px}.stat .label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.main-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.card{padding:22px}.schedule-list{display:grid;gap:8px;margin-top:17px}.period{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:13px 14px;border:1px solid transparent;border-radius:15px;background:#ffffff07;transition:.25s}.period.current{background:linear-gradient(100deg,#36d6b31b,#4caeea18);border-color:#4ce0c055;box-shadow:inset 0 0 25px #38d8b10b}.dot{width:9px;height:9px;border-radius:50%;background:#66818a}.current .dot{background:var(--mint);box-shadow:0 0 12px var(--mint)}.period-name{font-weight:700}.period-time{font-size:.78rem;color:#9db6bb;font-variant-numeric:tabular-nums}.period-state{font-size:.67rem;color:var(--mint);margin-top:3px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.toolrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #ffffff10}.toolrow:last-child{border:0}.toolrow strong{font-size:.9rem}.footer{color:#69858d;font-size:.72rem;text-align:center;margin-top:26px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 17px;background:#dffcf4;color:#07312c;border-radius:13px;font-weight:700;box-shadow:var(--shadow);transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.main-grid{grid-template-columns:1fr}.dashhead{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:14px}.setupgrid{grid-template-columns:1fr}.setupgrid .full{grid-column:auto}}
+@media(max-width:480px){.wrap{width:calc(100% - 22px);padding-top:17px}.period-editor{grid-template-columns:1fr 1fr 1fr 34px;gap:5px}.period-editor input{padding:9px 6px;font-size:.78rem}.iconbtn{width:34px}.countdown .digits{font-size:3.3rem}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">◷</div><span>BellBuddy</span></div>
+    <div class="pill" id="livePill">● READY</div>
+  </header>
+
+  <main id="setupView" class="glass setup hidden">
+    <div class="setuphead">
+      <div class="logo">◷</div>
+      <div class="eyebrow">A better school day starts here</div>
+      <h1>Welcome to <span style="background:linear-gradient(90deg,#55e2c0,#65b9f1);background-clip:text;color:transparent">BellBuddy.</span></h1>
+      <p class="sub">Let's set up your profile and build your bell schedule.</p>
+    </div>
+    <div class="setupgrid">
+      <div class="field"><label for="setupName">Your name</label><input id="setupName" placeholder="e.g. Alex" maxlength="50" autocomplete="name"></div>
+      <div class="field"><label for="setupSchool">School name</label><input id="setupSchool" placeholder="e.g. Northview High" maxlength="80"><div class="privacy">Not shared or collected.</div></div>
+    </div>
+    <div class="sectionhead"><div><div class="eyebrow">Your schedule</div><h2 style="margin:4px 0">Build your school day</h2></div><button class="btn secondary small" id="addSetupPeriod">＋ Add period</button></div>
+    <p class="note">Add each class or break with its start and end time. Passing time is entered separately between periods.</p>
+    <div id="setupPeriods"></div>
+    <p class="note" style="margin-top:16px">Passing periods are calculated automatically from the end of one period to the start of the next, using the times you enter.</p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:24px"><button class="btn" id="finishSetup">Create my BellBuddy →</button></div>
+    <p class="note" style="text-align:center;margin:16px 0 0">Your profile and schedule are saved only in this browser on this device.</p>
+  </main>
+
+  <main id="dashboard" class="hidden">
+    <div class="dashhead">
+      <div><div class="eyebrow" id="dateLine">TODAY</div><h1>Hey, <span id="displayName">there</span> <span style="color:var(--mint)">✦</span></h1><p class="sub" id="schoolLine" style="margin:0"></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="presetSelect" aria-label="Schedule preset" style="width:auto;min-width:155px"><option value="normal">Normal Day</option><option value="late">Late Start</option><option value="early">Early Dismissal</option><option value="assembly">Assembly Day</option><option value="testing">Testing Day</option><option value="none">No School</option></select><button class="btn secondary small" id="editSchedule">Edit schedule</button></div>
+    </div>
+    <section class="glass hero">
+      <div class="hero-top"><div class="eyebrow">Your next bell</div><div class="pill" id="phasePill">● LIVE</div></div>
+      <div class="countdown"><span class="digits" id="countdown">--:--</span><span class="unit">min : sec</span><span class="ms" id="milliseconds">000 ms</span></div>
+      <div class="nextline" id="nextLine">Set up your schedule to get started.</div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <div class="progressmeta"><span id="progressLeft">School day progress</span><span id="progressRight">—</span></div>
+    </section>
+    <section class="stats">
+      <div class="glass stat"><div class="label">Current time</div><div class="value" id="clockNow">--:--</div></div>
+      <div class="glass stat"><div class="label">Current activity</div><div class="value" id="currentActivity">—</div></div>
+      <div class="glass stat"><div class="label">Next up</div><div class="value" id="nextActivity">—</div></div>
+    </section>
+    <div class="main-grid">
+      <section class="glass card">
+        <div class="eyebrow">Your day at a glance</div><h2>Today's schedule</h2><p class="note" id="scheduleCaption">Your periods update automatically as the day moves along.</p>
+        <div class="schedule-list" id="scheduleList"></div>
+      </section>
+      <aside class="glass card">
+        <div class="eyebrow">Make it yours</div><h2>Quick settings</h2>
+        <div class="toolrow"><div><strong>Change your profile</strong><div class="note">Update your name or school</div></div><button class="btn secondary small" id="editProfile">Edit</button></div>
+        <div class="toolrow"><div><strong>Bell sound</strong><div class="note">Play a sound at each bell</div></div><input id="soundToggle" type="checkbox" style="width:20px;accent-color:#4ce0c0"></div>
+        <div class="toolrow"><div><strong>12-hour clock</strong><div class="note">Use AM/PM time formatting</div></div><input id="clockToggle" type="checkbox" checked style="width:20px;accent-color:#4ce0c0"></div>
+        <div class="tools"><button class="btn secondary small" id="displayMode">↗ Display mode</button><button class="btn danger small" id="resetApp">Reset BellBuddy</button></div>
+        <p class="note" style="margin:18px 0 0">Tip: keep BellBuddy open in a browser tab for live countdowns. Your browser tab title also shows the next-bell countdown.</p>
+      </aside>
+    </div>
+  </main>
+  <div class="footer">BellBuddy · Your school day, beautifully timed.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'bellbuddy_v1';
+const pad = n => String(n).padStart(2,'0');
+const toMinutes = t => { if(!/^\d{2}:\d{2}$/.test(t||'')) return NaN; const [h,m]=t.split(':').map(Number); return h*60+m; };
+const fromMinutes = n => { n=((n%1440)+1440)%1440; return `${pad(Math.floor(n/60))}:${pad(n%60)}`; };
+const fmt = (date, use12=true) => date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:use12});
+const timeAt = (mins, date=new Date()) => { const d=new Date(date); d.setHours(Math.floor(mins/60),mins%60,0,0); return d; };
+let state = null, activeSchedule = [], lastBellKey = '', soundOn=false, use12=true, timer=null, editingSetup=false;
+
+function defaultPeriods(){
+  return [
+    {name:'Period 1',start:'08:00',end:'08:50'},
+    {name:'Period 2',start:'08:55',end:'09:45'},
+    {name:'Period 3',start:'09:50',end:'10:40'},
+    {name:'Lunch',start:'10:45',end:'11:15'},
+    {name:'Period 4',start:'11:20',end:'12:10'},
+    {name:'Period 5',start:'12:15',end:'13:05'},
+    {name:'Period 6',start:'13:10',end:'14:00'},
+    {name:'Period 7',start:'14:05',end:'14:55'}
+  ];
+}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300);}
+function addPeriodRow(container, p={name:`Period ${container.children.length+1}`,start:'08:00',end:'08:50'}){
+  const row=document.createElement('div');row.className='period-editor';
+  row.innerHTML=`<input aria-label="Period name" placeholder="Period name" maxlength="35"><input aria-label="Start time" type="time"><input aria-label="End time" type="time"><button class="iconbtn" title="Remove period" aria-label="Remove period">×</button>`;
+  row.children[0].value=p.name;row.children[1].value=p.start;row.children[2].value=p.end;
+  row.children[3].onclick=()=>{row.remove();renumberRows(container);};
+  container.appendChild(row);
+}
+function renumberRows(container){[...container.children].forEach((r,i)=>{if(!r.children[0].value.trim())r.children[0].placeholder=`Period ${i+1}`;});}
+function readRows(container){
+  return [...container.children].map((r,i)=>({name:r.children[0].value.trim()||`Period ${i+1}`,start:r.children[1].value,end:r.children[2].value})).filter(p=>p.start&&p.end);
+}
+function showSetup(){
+  $('dashboard').classList.add('hidden');$('setupView').classList.remove('hidden');
+  $('setupName').value=state?.name||'';$('setupSchool').value=state?.school||'';
+  $('setupPeriods').innerHTML='';(state?.periods||defaultPeriods()).forEach(p=>addPeriodRow($('setupPeriods'),p));
+
+}
+function showDashboard(){
+  $('setupView').classList.add('hidden');$('dashboard').classList.remove('hidden');
+  $('displayName').textContent=state.name;$('schoolLine').textContent=state.school;
+  $('soundToggle').checked=soundOn;$('clockToggle').checked=use12;$('presetSelect').value=state.preset||'normal';
+  renderSchedule();update();
+}
+function validatePeriods(periods){
+  if(!periods.length){toast('Add at least one period with start and end times.');return false;}
+  for(let i=0;i<periods.length;i++){
+    const p=periods[i],s=toMinutes(p.start),e=toMinutes(p.end);
+    if(!Number.isFinite(s)||!Number.isFinite(e)||e<=s){toast(`Check the start and end times for ${p.name}.`);return false;}
+    if(i&&s<toMinutes(periods[i-1].end)){toast('Periods must be in chronological order and cannot overlap.');return false;}
+  }return true;
+}
+$('addSetupPeriod').onclick=()=>addPeriodRow($('setupPeriods'));
+$('finishSetup').onclick=()=>{
+  const periods=readRows($('setupPeriods'));
+  if(!$('setupName').value.trim()||!$('setupSchool').value.trim()){toast('Please enter your name and school.');return;}
+  if(!validatePeriods(periods))return;
+  state={name:$('setupName').value.trim(),school:$('setupSchool').value.trim(),periods,preset:state?.preset||'normal'};
+  save();showDashboard();toast('Your BellBuddy is ready!');
+};
+$('editSchedule').onclick=()=>{showSetup();};
+$('editProfile').onclick=()=>{showSetup();};
+$('resetApp').onclick=()=>{if(confirm('Reset BellBuddy and erase the profile and schedule saved in this browser?')){localStorage.removeItem(STORAGE_KEY);state=null;showSetup();document.title='BellBuddy';}};
+$('soundToggle').onchange=e=>soundOn=e.target.checked;
+$('clockToggle').onchange=e=>{use12=e.target.checked;update();};
+$('presetSelect').onchange=e=>{state.preset=e.target.value;save();renderSchedule();update();toast(`${e.target.options[e.target.selectedIndex].text} selected`);};
+$('displayMode').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();};
+
+function presetPeriods(){
+  const base=state.periods.map(p=>({...p}));
+  const mode=state.preset||'normal';
+  if(mode==='normal')return base;
+  if(mode==='none')return [];
+  if(mode==='late')return base.map(p=>({...p,start:fromMinutes(toMinutes(p.start)+60),end:fromMinutes(toMinutes(p.end)+60)}));
+  if(mode==='early')return base.filter((p,i)=>i<Math.max(1,Math.ceil(base.length*.65)));
+  if(mode==='assembly'){
+    const first=base[0]; if(!first)return [];
+    const s=toMinutes(first.start);
+    return [{name:'Period 1',start:first.start,end:fromMinutes(s+35)},{name:'Assembly',start:fromMinutes(s+40),end:fromMinutes(s+85)},...base.slice(1).map(p=>({...p,start:fromMinutes(toMinutes(p.start)+35),end:fromMinutes(toMinutes(p.end)+35)}))];
+  }
+  if(mode==='testing')return base.map(p=>({...p,end:fromMinutes(toMinutes(p.end)+15)}));
+  return base;
+}
+function renderSchedule(){
+  activeSchedule=presetPeriods();
+  $('scheduleList').innerHTML='';
+  if(!activeSchedule.length){$('scheduleList').innerHTML='<div class="note" style="padding:15px">No bells scheduled today. Enjoy your day off!</div>';return;}
+  activeSchedule.forEach((p,i)=>{
+    const el=document.createElement('div');el.className='period';el.id=`period-${i}`;
+    el.innerHTML=`<span class="dot"></span><div><div class="period-name"></div><div class="period-state"></div></div><div class="period-time"></div>`;
+    el.querySelector('.period-name').textContent=p.name;
+    el.querySelector('.period-time').textContent=`${fmt(timeAt(toMinutes(p.start)),use12)} – ${fmt(timeAt(toMinutes(p.end)),use12)}`;
+    $('scheduleList').appendChild(el);
+  });
+}
+function playBell(){
+  if(!soundOn)return;
+  try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.55);o.start();o.stop(ctx.currentTime+.56);}catch(e){}
+}
+function update(){
+  if(!state)return;
+  const now=new Date(),nowM=now.getHours()*60+now.getMinutes()+now.getSeconds()/60+now.getMilliseconds()/60000;
+  $('dateLine').textContent=now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+  $('clockNow').textContent=fmt(now,use12);
+  const periods=activeSchedule;
+  const entries=[];
+  periods.forEach((p,i)=>{entries.push({name:p.name,start:toMinutes(p.start),end:toMinutes(p.end),type:'class',i});if(i<periods.length-1){const next=toMinutes(periods[i+1].start);const end=toMinutes(p.end);if(next>end)entries.push({name:'Passing period',start:end,end:next,type:'passing',i:-1});}});
+  const current=entries.find(x=>nowM>=x.start&&nowM<x.end);
+  const next=entries.find(x=>x.start>nowM);
+  const nextBell=next?next.start:(periods.find(p=>toMinutes(p.start)>nowM)?toMinutes(periods.find(p=>toMinutes(p.start)>nowM).start):null);
+  const dayStart=periods.length?toMinutes(periods[0].start):0,dayEnd=periods.length?toMinutes(periods[periods.length-1].end):1440;
+  if(!periods.length){
+    $('countdown').textContent='—';$('milliseconds').textContent='000 ms';$('nextLine').textContent='No bells scheduled for this preset.';$('phasePill').textContent='● NO SCHOOL';$('currentActivity').textContent='Day off';$('nextActivity').textContent='—';$('progressFill').style.width='0%';$('progressLeft').textContent='Enjoy your day!';$('progressRight').textContent='';document.title='BellBuddy - No School';return;
+  }
+  if(current){
+    $('currentActivity').textContent=current.name;
+    $('phasePill').textContent=current.type==='passing'?'● PASSING':'● IN SESSION';
+  }else{
+    $('currentActivity').textContent=nowM<dayStart?'Before school':nowM>=dayEnd?'School day over':'Between classes';
+    $('phasePill').textContent=nowM>=dayEnd?'● DAY COMPLETE':'● WAITING';
+  }
+  $('nextActivity').textContent=next?next.name:'Done';
+  let target=null,targetName='';
+  if(current){target=timeAt(current.end,now);targetName=current.type==='passing'?'Next class starts':'Next bell';}
+  else if(next){target=timeAt(next.start,now);targetName=`${next.name} starts`;}
+  else if(nowM<dayStart){target=timeAt(dayStart,now);targetName=`${periods[0].name} starts`;}
+  if(target){
+    const diff=Math.max(0,target.getTime()-now.getTime());
+    const totalSec=Math.floor(diff/1000),mins=Math.floor(totalSec/60),secs=totalSec%60,ms=diff%1000;
+    $('countdown').textContent=`${pad(mins)}:${pad(secs)}`;$('milliseconds').textContent=`${String(ms).padStart(3,'0')} ms`;
+    $('nextLine').textContent=`${targetName} · ${fmt(target,use12)}`;
+    $('progressLeft').textContent=current?`${current.name} progress`:'Until next period';
+    const duration=current?(current.end-current.start):1,elapsed=current?nowM-current.start:0;
+    $('progressFill').style.width=`${Math.max(0,Math.min(100,elapsed/duration*100))}%`;
+    $('progressRight').textContent=current?`${Math.round(elapsed/duration*100)}%`:'';
+    const bellKey=`${now.toDateString()}-${target.getHours()}-${target.getMinutes()}-${target.getSeconds()}`;
+    if(diff<1000&&lastBellKey!==bellKey){lastBellKey=bellKey;playBell();}
+    document.title=`BellBuddy - ${pad(mins)}:${pad(secs)}`;
+  }else{
+    $('countdown').textContent='00:00';$('milliseconds').textContent='000 ms';$('nextLine').textContent='All scheduled bells have finished for today.';$('progressFill').style.width='100%';$('progressLeft').textContent='School day complete';$('progressRight').textContent='100%';document.title='BellBuddy - Done';
+  }
+  entries.forEach(e=>{if(e.i>=0){const el=$(`period-${e.i}`);if(el){const p=periods[e.i],isCurrent=current&&current.type==='class'&&current.i===e.i;el.classList.toggle('current',!!isCurrent);el.querySelector('.period-state').textContent=isCurrent?'HAPPENING NOW':nowM>=toMinutes(p.end)?'COMPLETED':nowM<toMinutes(p.start)?'UPCOMING':'';}}});
+  if(current&&current.type==='passing')$('scheduleCaption').textContent=`Passing time · ${current.end-current.start} minute window`;
+  else $('scheduleCaption').textContent='Your periods update automatically as the day moves along.';
+}
+function init(){
+  try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){state=null;}
+  if(state&&Array.isArray(state.periods)&&state.name&&state.school){showDashboard();}else{showSetup();}
+  if(timer)clearInterval(timer);timer=setInterval(update,50);
+}
+init();
+</script>
+</body>
+</html>
